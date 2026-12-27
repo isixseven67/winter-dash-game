@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Winter Dash</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <canvas id="gameCanvas" width="800" height="400"></canvas>
+
+    <!-- Главное меню -->
+    <div id="mainMenu">
+        <h1>❄️ Winter Dash ❄️</h1>
+        <div class="menu-buttons">
+            <button class="menu-btn" id="playBtn">▶ Играть</button>
+            <button class="menu-btn" id="levelsBtn">🗺 Уровни</button>
+            <button class="menu-btn" id="characterBtn">🎭 Персонаж</button>
+        </div>
+        <div class="current-info">
+            <p>Персонаж: <span id="currentChar">Не выбран</span></p>
+            <p>Прогресс: Уровень <span id="currentLevel">1</span>/15</p>
+        </div>
+    </div>
+
+    <!-- Меню выбора персонажа -->
+    <div id="characterMenu">
+        <h2>🎭 Выбери персонажа</h2>
+        <div class="character-grid">
+            <div class="character-btn" data-char="tree">
+                <span class="character-emoji">🎄</span>
+                <span class="character-name">Ёлка</span>
+            </div>
+            <div class="character-btn" data-char="sun">
+                <span class="character-emoji">☀️</span>
+                <span class="character-name">Солнце</span>
+            </div>
+            <div class="character-btn" data-char="star">
+                <span class="character-emoji">⭐</span>
+                <span class="character-name">Звезда</span>
+            </div>
+            <div class="character-btn" data-char="moon">
+                <span class="character-emoji">🌙</span>
+                <span class="character-name">Луна</span>
+            </div>
+        </div>
+        <button id="backFromChar">← Назад</button>
+    </div>
+
+    <!-- Меню выбора уровня -->
+    <div id="levelSelect">
+        <h2>🗺 Выбери уровень</h2>
+        <div class="levels-grid" id="levelsGrid"></div>
+        <button id="backFromLevels">← Назад</button>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+
+</html>

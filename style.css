@@ -1,0 +1,218 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0a1628;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+canvas {
+    background: linear-gradient(180deg, #0a1628 0%, #1a2a4a 100%);
+    border: 2px solid #87CEEB;
+    max-width: 100%;
+    max-height: 100vh;
+    box-shadow: 0 0 20px rgba(135, 206, 235, 0.3);
+}
+
+#mainMenu,
+#characterMenu,
+#levelSelect {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(10, 22, 40, 0.95);
+    border: 2px solid #87CEEB;
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    display: none;
+    z-index: 10;
+    box-shadow: 0 0 30px rgba(135, 206, 235, 0.4);
+    max-width: 90vw;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+#mainMenu h1 {
+    color: #87CEEB;
+    font-size: 36px;
+    margin-bottom: 30px;
+    text-shadow: 0 0 20px rgba(135, 206, 235, 0.8);
+}
+
+#characterMenu h2,
+#levelSelect h2 {
+    color: #fff;
+    margin-bottom: 20px;
+    font-size: 24px;
+    text-shadow: 0 0 10px rgba(135, 206, 235, 0.8);
+}
+
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.menu-btn {
+    background: linear-gradient(135deg, #1a2a4a 0%, #2a3a5a 100%);
+    border: 2px solid #87CEEB;
+    color: #fff;
+    padding: 15px 40px;
+    font-size: 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: bold;
+}
+
+.menu-btn:hover {
+    background: linear-gradient(135deg, #2a3a5a 0%, #3a4a6a 100%);
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(135, 206, 235, 0.6);
+}
+
+.current-info {
+    color: #87CEEB;
+    font-size: 16px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #2a3a5a;
+}
+
+.current-info p {
+    margin: 8px 0;
+}
+
+.character-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.character-btn {
+    background: #1a2a4a;
+    border: 2px solid #2a3a5a;
+    border-radius: 10px;
+    padding: 15px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.character-btn:hover {
+    border-color: #87CEEB;
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(135, 206, 235, 0.5);
+}
+
+.character-btn.selected {
+    border-color: #4CAF50;
+    background: #0d3d0d;
+    box-shadow: 0 0 15px rgba(76, 175, 80, 0.5);
+}
+
+.character-emoji {
+    font-size: 40px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.character-name {
+    color: #fff;
+    font-size: 12px;
+}
+
+.levels-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+    max-height: 400px;
+    overflow-y: auto;
+    padding: 5px;
+}
+
+.level-btn {
+    background: #1a2a4a;
+    border: 2px solid #2a3a5a;
+    border-radius: 10px;
+    padding: 12px 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 120px;
+}
+
+.level-btn:hover:not(.locked) {
+    border-color: #87CEEB;
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(135, 206, 235, 0.5);
+}
+
+.level-btn.locked {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.level-number {
+    color: #87CEEB;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.level-name {
+    color: #fff;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.lock-icon {
+    font-size: 16px;
+    margin-top: 4px;
+}
+
+#backFromChar,
+#backFromLevels {
+    background: #87CEEB;
+    color: #0a1628;
+    border: none;
+    padding: 12px 30px;
+    font-size: 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: bold;
+}
+
+#backFromChar:hover,
+#backFromLevels:hover {
+    background: #5fb3d9;
+    box-shadow: 0 0 15px rgba(135, 206, 235, 0.6);
+}
+
+.levels-grid::-webkit-scrollbar {
+    width: 8px;
+}
+
+.levels-grid::-webkit-scrollbar-track {
+    background: #0a1628;
+    border-radius: 4px;
+}
+
+.levels-grid::-webkit-scrollbar-thumb {
+    background: #87CEEB;
+    border-radius: 4px;
+}
